@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Jesús David Sánchez",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": -31.95,
+      "left": -6,
+      "attrs": { "env": "micropython-20241129-v1.24.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 37.2,
+      "left": -248.2,
+      "rotate": 270,
+      "attrs": { "color": "magenta", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 42.35,
+      "left": -153.6,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "pico:GND.1", "r1:2", "black", [ "h0" ] ],
+    [ "r1:1", "led1:C", "green", [ "v0" ] ],
+    [ "pico:GP10", "led1:A", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
